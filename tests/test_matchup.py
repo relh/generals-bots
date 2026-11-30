@@ -25,6 +25,12 @@ PASS = jnp.array([1, 0, 0, 0, 0], dtype=jnp.int32)
 COMPETITION_DEATHTOUCH_TURN = 800
 
 
+def test_default_stdio_players_complete_one_turn(monkeypatch, capfd):
+    monkeypatch.setattr(sys, "argv", ["matchup.py", "--truncation", "1"])
+    matchup.main()
+    assert "[matchup] turn 1: truncated at 1 turns (draw)" in capfd.readouterr().out
+
+
 def open_board(size=8, time=0):
     """Open board, P0 general at (0,0), P1 general at (0, size-1)."""
     grid = jnp.zeros((size, size), dtype=jnp.int32).at[0, 0].set(1).at[0, size - 1].set(2)

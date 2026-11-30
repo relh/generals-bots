@@ -32,6 +32,7 @@ from protocol import (
 )
 
 from generals import GeneralsEnv
+from generals.core import game
 from generals.core.match import make_board, make_transition
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
